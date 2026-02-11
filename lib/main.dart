@@ -15,7 +15,6 @@ class AppBaile extends StatelessWidget {
   }
 } // fin clase AppBaile
 
-
 class Baile extends StatelessWidget {
   const Baile({super.key});
 
@@ -23,11 +22,19 @@ class Baile extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text("Baile ashley"),
+        title: const Text(
+          "Baile Ashley",
+          style: TextStyle(color: Colors.white), // Texto blanco
+        ),
         backgroundColor: const Color.fromARGB(255, 96, 33, 243),
+        iconTheme: const IconThemeData(
+          color: Colors.white, // Íconos blancos
+        ),
         actions: const [
           Icon(Icons.access_time_sharp),
+          SizedBox(width: 10),
           Icon(Icons.access_alarms_outlined),
+          SizedBox(width: 10),
         ],
       ),
 
@@ -37,7 +44,6 @@ class Baile extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            // Tarjeta Ashley
             Container(
               width: 320,
               padding: const EdgeInsets.all(20),
@@ -53,7 +59,7 @@ class Baile extends StatelessWidget {
                 ),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withOpacity(0.2),
+                    color: Colors.black,
                     blurRadius: 15,
                     offset: const Offset(0, 8),
                   ),
@@ -61,10 +67,17 @@ class Baile extends StatelessWidget {
               ),
               child: Row(
                 children: const [
-                  CircleAvatar(
-                    radius: 35,
-                    backgroundImage: NetworkImage(
-                      'https://raw.githubusercontent.com/abi0738/IAMoviles_Act5_appBarCard_Gpo_6I/815c4970f4243c29c7c7b82b02113eeafb199c51/ashley.jpg',
+                  // Imagen en blanco y negro
+                  ColorFiltered(
+                    colorFilter: ColorFilter.mode(
+                      Colors.grey,
+                      BlendMode.saturation,
+                    ),
+                    child: CircleAvatar(
+                      radius: 35,
+                      backgroundImage: NetworkImage(
+                        'https://raw.githubusercontent.com/abi0738/IAMoviles_Act5_appBarCard_Gpo_6I/815c4970f4243c29c7c7b82b02113eeafb199c51/ashley.jpg',
+                      ),
                     ),
                   ),
                   SizedBox(width: 20),
@@ -83,7 +96,7 @@ class Baile extends StatelessWidget {
                       Text(
                         "usuario baile",
                         style: TextStyle(
-                          color: Colors.white70,
+                          color: Colors.white,
                           fontSize: 16,
                         ),
                       ),
